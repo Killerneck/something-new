@@ -24,7 +24,7 @@
 
       background:
         linear-gradient(rgba(17, 10, 31, .45), rgba(17, 10, 31, .65)),
-        url("Dreamy%20Moonlit%20Cat%20in%20a%20Celestial%20Sky.png") center / cover fixed;
+        url("Dreamy%20Moonlit%20Cat%20in%20a%20Celestial%20Sky.png") center / auto 100% no-repeat;
 
       overflow-x: hidden;
     }
@@ -169,14 +169,36 @@
     }
 
     @media (max-width: 480px) {
-      .card {
-        padding: 30px 20px;
-      }
+  body {
+    min-height: 100dvh;
+    padding: 18px;
+    background-attachment: scroll;
+  }
 
-      h1 {
-        font-size: 25px;
-      }
-    }
+  .card {
+    width: 100%;
+    max-width: 100%;
+    padding: 38px 24px;
+    border-radius: 25px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  #count {
+    font-size: 32px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 17px;
+  }
+}
 /* Moving star layers */
 body::before,
 body::after {
