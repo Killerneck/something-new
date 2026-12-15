@@ -1,136 +1,271 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Surprise</title>
+  <title>A Birthday Adventure ✨</title>
+
   <style>
-/* Bubble animation */
-.bubble {
-  position: fixed;
-  bottom: 90px;
-  left: var(--x);
-  width: var(--size);
-  height: var(--size);
-  border: 1px solid #ffd8e8;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%,
-    #ffffffaa, #f5a9c555 55%, #ffffff22);
-  pointer-events: none;
-  animation: floatBubble 1.5s ease-out forwards;
-  z-index: 1000;
-}
-
-@keyframes floatBubble {
-  0% {
-    transform: translateY(0) scale(.5);
-    opacity: 0;
-  }
-  20% { opacity: 1; }
-  100% {
-    transform: translateY(-220px) scale(1.3);
-    opacity: 0;
-  }
-}
-
-button {
-  transition: transform .15s ease;
-}
-
-button:active {
-  transform: scale(.93);
-}
-
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #10172e;
-      color: #fff;
-      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #fff0fa;
+
+      background:
+        linear-gradient(rgba(17, 10, 31, .45), rgba(17, 10, 31, .65)),
+        url("birthday-bg.png") center / cover fixed;
+
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: min(100%, 440px);
+      padding: 38px 25px;
       text-align: center;
+
+      background: rgba(28, 18, 43, .78);
+      border: 1px solid rgba(255, 190, 240, .55);
+      border-radius: 28px;
+
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 0 35px rgba(221, 137, 255, .2),
+        inset 0 0 25px rgba(255, 190, 240, .06);
+
+      animation: appear 1s ease;
     }
 
-    .box {
-      width: min(90%, 450px);
-      padding: 35px 20px;
-      border: 1px solid #b99b63;
-      border-radius: 22px;
-      background: #19213d;
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    h1 { color: #f4d69a; }
+    .star {
+      font-size: 34px;
+      margin-bottom: 12px;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: .5; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+
+    h1 {
+      color: #ffc4ec;
+      font-size: 29px;
+      line-height: 1.35;
+      margin: 8px 0 12px;
+    }
+
+    p {
+      color: #e8d8f2;
+      line-height: 1.6;
+    }
+
+    #count {
+      font-size: 30px;
+      font-weight: bold;
+      color: #ffc4ec;
+      margin: 25px 0 12px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 9px;
+      background: rgba(255,255,255,.13);
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 15px 0 25px;
+    }
+
+    #progressFill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #c99aff, #ff9edb);
+      border-radius: 20px;
+      transition: width .35s ease;
+    }
 
     button {
-      padding: 14px 25px;
-      border: 0;
-      border-radius: 30px;
-      background: #e5bd78;
-      color: #17203a;
-      font-size: 17px;
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid #ffd1f0;
+      border-radius: 18px;
+
+      background: linear-gradient(135deg, #ed9bd9, #b98bea);
+      color: #291936;
+
+      font-size: 18px;
+      font-weight: bold;
       cursor: pointer;
+
+      box-shadow: 0 5px 20px rgba(222, 139, 255, .35);
+      transition: transform .2s, box-shadow .2s;
     }
 
-    #inside { display: none; }
-    #count { color: #f4d69a; }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(222, 139, 255, .55);
+    }
+
+    button:active {
+      transform: scale(.94);
+    }
+
+    #message {
+      min-height: 26px;
+      color: #ffd0ed;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    #inside {
+      display: none;
+    }
+
+    .bubble {
+      position: fixed;
+      bottom: 70px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border: 1px solid #ffd5f5;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%,
+        #ffffffaa, #d9a5ff55 60%, transparent);
+      pointer-events: none;
+      z-index: 10;
+      animation: floatBubble 1.5s ease-out forwards;
+    }
+
+    @keyframes floatBubble {
+      0% {
+        transform: translateY(0) scale(.5);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-220px) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main class="box">
+
+  <main class="card">
+
     <section id="entry">
-      <h1>A Little Surprise ✨</h1>
-      <p>Someone made something special for you.</p>
-      <p id="count">0 / 17</p>
-      <button onclick="unlock()">Tap to unlock ♡</button>
+      <div class="star">✦</div>
+
+      <h1>A little surprise is waiting for you...</h1>
+
+      <p>But first, there's a tiny challenge!</p>
+
+      <div id="count">0 / 17</div>
+
+      <div class="progress">
+        <div id="progressFill"></div>
+      </div>
+
+      <button onclick="unlock()">
+        ✦ Unlock the surprise
+      </button>
+
+      <div id="message">Tap the button to begin your adventure.</div>
     </section>
 
     <section id="inside">
-      <h1>Happy Birthday! 🎂</h1>
-      <p>Welcome to your little corner of happiness.</p>
-      <p>There's a lot waiting for you here! ✨</p>
+      <div class="star">🌙</div>
+      <h1>Happy 17th Birthday!</h1>
+      <p>Your little birthday adventure starts here.</p>
+      <p>There's more waiting for you... ✨</p>
     </section>
+
   </main>
 
   <script>
     let taps = 0;
     const requiredTaps = 17;
 
-function createBubbles() {
-  for (let i = 0; i < 9; i++) {
-    const bubble = document.createElement("span");
+    const messages = {
+      5: "You're getting closer! ✨",
+      10: "Halfway through! Keep going ⭐",
+      15: "Almost there... two more! 🌙"
+    };
 
-    bubble.className = "bubble";
-    bubble.style.setProperty(
-      "--x", Math.random() * 90 + 5 + "vw"
-    );
-    bubble.style.setProperty(
-      "--size", Math.random() * 18 + 10 + "px"
-    );
-    bubble.style.animationDelay = Math.random() * 0.3 + "s";
+    function createBubbles() {
+      for (let i = 0; i < 9; i++) {
+        const bubble = document.createElement("span");
 
-    document.body.appendChild(bubble);
+        bubble.className = "bubble";
 
-    bubble.addEventListener("animationend", () => {
-      bubble.remove();
-    });
-  }
-}
+        bubble.style.setProperty(
+          "--x", Math.random() * 90 + 5 + "vw"
+        );
+
+        bubble.style.setProperty(
+          "--size", Math.random() * 18 + 10 + "px"
+        );
+
+        document.body.appendChild(bubble);
+
+        bubble.addEventListener("animationend", () => {
+          bubble.remove();
+        });
+      }
+    }
 
     function unlock() {
-    createBubbles();
+      if (taps >= requiredTaps) return;
+
       taps++;
+      createBubbles();
+
       document.getElementById("count").textContent =
         taps + " / " + requiredTaps;
 
-      if (taps >= requiredTaps) {
+      document.getElementById("progressFill").style.width =
+        (taps / requiredTaps * 100) + "%";
+
+      document.getElementById("message").textContent =
+        messages[taps] || "A little closer to the surprise...";
+
+      if (taps === requiredTaps) {
         document.getElementById("entry").style.display = "none";
         document.getElementById("inside").style.display = "block";
       }
     }
   </script>
+
 </body>
 </html>
