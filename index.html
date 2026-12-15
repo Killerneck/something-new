@@ -270,11 +270,47 @@ body::after {
     transform: scale(1.8);
   }
 }
+/* FLOATING NEBULA CLOUDS */
+.nebula {
+  position: fixed;
+  width: 320px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: .22;
+  pointer-events: none;
+  z-index: 0;
+  animation: nebulaFloat 18s ease-in-out infinite alternate;
+}
+
+.nebula.one {
+  background: #a45bff;
+  top: 10%;
+  left: -100px;
+}
+
+.nebula.two {
+  background: #ff70cf;
+  bottom: 5%;
+  right: -100px;
+  animation-delay: -8s;
+}
+
+@keyframes nebulaFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(100px, 60px) scale(1.3);
+  }
+}
   </style>
 </head>
 
 <body>
 
+<div class="nebula one"></div>
+<div class="nebula two"></div>
 <div class="shooting-star"></div>
 
 <div class="twinkle-star" style="top:20%;left:15%"></div>
