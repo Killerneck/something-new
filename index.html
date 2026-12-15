@@ -412,13 +412,48 @@ button {
     padding: 20px;
   }
 }
+/* CINEMATIC FLOATING MOON */
+.moon {
+  position: fixed;
+  top: 8%;
+  right: 8%;
+  width: clamp(170px, 28vw, 360px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%,
+      #fff4ff,
+      #e9c5ff 25%,
+      #b88cdb 55%,
+      #594078 85%);
+  box-shadow:
+    0 0 35px #dcaaff,
+    0 0 90px #a96bff,
+    0 0 150px #7946bd;
+  opacity: .85;
+  z-index: 0;
+  pointer-events: none;
+  animation: moonFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes moonFloat {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(22px) rotate(4deg);
+  }
+}
   </style>
 </head>
 
 <body>
 
+<div class="moon"></div>
+
 <div class="nebula one"></div>
 <div class="nebula two"></div>
+
 <div class="shooting-star"></div>
 
 <div class="twinkle-star" style="top:20%;left:15%"></div>
