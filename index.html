@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Surprise</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #10172e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .box {
+      width: min(90%, 450px);
+      padding: 35px 20px;
+      border: 1px solid #b99b63;
+      border-radius: 22px;
+      background: #19213d;
+    }
+
+    h1 { color: #f4d69a; }
+
+    button {
+      padding: 14px 25px;
+      border: 0;
+      border-radius: 30px;
+      background: #e5bd78;
+      color: #17203a;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    #inside { display: none; }
+    #count { color: #f4d69a; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <section id="entry">
+      <h1>A Little Surprise ✨</h1>
+      <p>Someone made something special for you.</p>
+      <p id="count">0 / 17</p>
+      <button onclick="unlock()">Tap to unlock ♡</button>
+    </section>
+
+    <section id="inside">
+      <h1>Happy Birthday! 🎂</h1>
+      <p>Welcome to your little corner of happiness.</p>
+      <p>There's a lot waiting for you here! ✨</p>
+    </section>
+  </main>
+
+  <script>
+    let taps = 0;
+    const requiredTaps = 17;
+
+    function unlock() {
+      taps++;
+      document.getElementById("count").textContent =
+        taps + " / " + requiredTaps;
+
+      if (taps >= requiredTaps) {
+        document.getElementById("entry").style.display = "none";
+        document.getElementById("inside").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
