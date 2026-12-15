@@ -99,18 +99,6 @@ button:active {
     let taps = 0;
     const requiredTaps = 17;
 
-    function unlock() 
-    createBubbles();
-      taps++;
-      document.getElementById("count").textContent =
-        taps + " / " + requiredTaps;
-
-      if (taps >= requiredTaps) {
-        document.getElementById("entry").style.display = "none";
-        document.getElementById("inside").style.display = "block";
-      }
-    }
-  </script>
 function createBubbles() {
   for (let i = 0; i < 9; i++) {
     const bubble = document.createElement("span");
@@ -132,5 +120,17 @@ function createBubbles() {
   }
 }
 
+    function unlock() 
+    createBubbles();
+      taps++;
+      document.getElementById("count").textContent =
+        taps + " / " + requiredTaps;
+
+      if (taps >= requiredTaps) {
+        document.getElementById("entry").style.display = "none";
+        document.getElementById("inside").style.display = "block";
+      }
+    }
+  </script>
 </body>
 </html>
