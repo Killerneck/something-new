@@ -177,6 +177,46 @@
         font-size: 25px;
       }
     }
+/* Moving star layers */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -100%;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: repeat;
+}
+
+body::before {
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, white 98%, transparent),
+    radial-gradient(2px 2px at 150px 180px, #e8c5ff 98%, transparent),
+    radial-gradient(1px 1px at 220px 90px, white 98%, transparent);
+  background-size: 260px 260px;
+  animation: starMove 55s linear infinite;
+  opacity: .75;
+}
+
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 80px 120px, #ffd6f5 98%, transparent),
+    radial-gradient(1px 1px at 190px 40px, white 98%, transparent);
+  background-size: 220px 220px;
+  animation: starMove 35s linear infinite reverse;
+  opacity: .55;
+}
+
+@keyframes starMove {
+  from { transform: translate(0, 0); }
+  to { transform: translate(260px, 260px); }
+}
+
+/* Keep content above stars */
+.card {
+  position: relative;
+  z-index: 2;
+}
   </style>
 </head>
 
