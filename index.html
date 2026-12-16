@@ -1122,6 +1122,7 @@ button:active {
 body.letter-open #letterPaper {
   position: fixed !important;
   inset: 0 !important;
+  animation: letterReveal 2.8s cubic-bezier(.16, 1, .3, 1) both;
 
   width: 100vw !important;
   max-width: 100vw !important;
@@ -1153,7 +1154,6 @@ body.letter-open #letterPaper .letter-content {
   box-sizing: border-box;
   padding: 65px 28px;
   opacity: 1 !important;
-  animation: letterReveal 2.8s cubic-bezier(.16, 1, .3, 1) both;
 }
 /* ENVELOPE WAITING ANIMATION */
 @keyframes envelopeAnticipation {
