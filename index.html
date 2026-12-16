@@ -902,6 +902,44 @@ button:active {
   opacity: 0;
   pointer-events: none;
 }
+/* LETTER EMERGING FROM ENVELOPE */
+.letter-paper {
+  position: absolute;
+  width: 86%;
+  height: 150px;
+  left: 7%;
+  bottom: 10px;
+  background: linear-gradient(145deg, #fffaf0, #f1e4cf);
+  border-radius: 5px;
+  box-shadow: 0 5px 20px rgba(40, 20, 50, .2);
+  z-index: 1;
+  transform: translateY(0);
+  transition: transform 1.3s cubic-bezier(.2,.8,.2,1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.letter-content {
+  padding: 12px;
+  font-family: 'Lora', serif;
+  color: #49334d;
+  opacity: 0;
+  transition: opacity .8s ease 1s;
+}
+
+.letter-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+.envelope.opened .letter-paper {
+  transform: translateY(-115px);
+}
+
+.envelope.opened .letter-content {
+  opacity: 1;
+}
   </style>
 </head>
 
@@ -967,6 +1005,12 @@ button:active {
   <p>Something written just for this occasion.</p>
 
   <div class="envelope" id="envelope">
+  <div class="letter-paper" id="letterPaper">
+  <div class="letter-content">
+    <h2>A Little Note</h2>
+    <p>Something special has been written for you...</p>
+  </div>
+</div> 
     <div class="envelope-flap"></div>
     <div class="wax-seal"
          onclick="openEnvelope()">
