@@ -532,11 +532,25 @@ outline-offset: 12px;
     let taps = 0;
     const requiredTaps = 17;
 
-    const messages = {
-      5: "You're getting closer! ✨",
-      10: "Halfway through! Keep going ⭐",
-      15: "Almost there... two more! 🌙"
-    };
+    const messageParts = [
+  "There's",
+  "something special",
+  "about the way",
+  "you make",
+  "ordinary",
+  "conversations",
+  "feel",
+  "a little",
+  "more beautiful.",
+  "I hope",
+  "this year",
+  "brings you",
+  "new adventures,",
+  "happy moments,",
+  "wonderful surprises,",
+  "and endless",
+  "happiness. ✨"
+];
 
     function createBubbles() {
       for (let i = 0; i < 9; i++) {
@@ -572,8 +586,16 @@ outline-offset: 12px;
       document.getElementById("progressFill").style.width =
         (taps / requiredTaps * 100) + "%";
 
-      document.getElementById("message").textContent =
-        messages[taps] || "A little closer to the surprise...";
+      const message = document.getElementById("message");
+
+message.classList.remove("reveal");
+void message.offsetWidth;
+
+message.textContent = messageParts
+  .slice(0, taps)
+  .join(" ");
+
+message.classList.add("reveal");
 
       if (taps === requiredTaps) {
         document.getElementById("entry").style.display = "none";
