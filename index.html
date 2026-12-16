@@ -744,6 +744,29 @@ button:active {
   color: transparent;
   text-shadow: 0 0 22px rgba(220, 150, 255, 0.2);
 }
+/* PREMIUM BIRTHDAY HEADING */
+#inside h1 {
+  background: linear-gradient(
+    90deg,
+    #ffd1f2,
+    #d9b8ff,
+    #ffc4ec
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 22px rgba(220, 150, 255, 0.2);
+  animation: headingGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes headingGlow {
+  from {
+    filter: brightness(0.9);
+  }
+  to {
+    filter: brightness(1.2);
+  }
+}
   </style>
 </head>
 
