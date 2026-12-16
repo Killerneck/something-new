@@ -630,6 +630,69 @@ button:active {
     opacity: 1;
   }
 }
+/* FIVE SHOOTING STARS */
+
+.shooting-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 3;
+  animation: shooting 9s ease-in-out infinite;
+}
+
+.star-one {
+  top: 12%;
+  left: 110%;
+  animation-delay: 0s;
+}
+
+.star-two {
+  top: 30%;
+  left: 110%;
+  animation-delay: 2s;
+  animation-duration: 11s;
+  width: 90px;
+}
+
+.star-three {
+  top: 55%;
+  left: 110%;
+  animation-delay: 4s;
+  animation-duration: 10s;
+  width: 110px;
+}
+
+.star-four {
+  top: 22%;
+  left: 110%;
+  animation-delay: 6s;
+  animation-duration: 12s;
+  width: 75px;
+}
+
+.star-five {
+  top: 70%;
+  left: 110%;
+  animation-delay: 8s;
+  animation-duration: 13s;
+  width: 100px;
+}
+
+@keyframes shooting {
+  0%, 65% {
+    transform: translate(0, 0) rotate(-35deg);
+    opacity: 0;
+  }
+  68% {
+    opacity: 1;
+  }
+  82% {
+    transform: translate(-65vw, 55vh) rotate(-35deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
   </style>
 </head>
 
@@ -642,7 +705,11 @@ button:active {
 <div class="nebula one"></div>
 <div class="nebula two"></div>
 
-<div class="shooting-star"></div>
+<div class="shooting-star star-one"></div>
+<div class="shooting-star star-two"></div>
+<div class="shooting-star star-three"></div>
+<div class="shooting-star star-four"></div>
+<div class="shooting-star star-five"></div>
 
 <div class="twinkle-star" style="top:20%;left:15%"></div>
 <div class="twinkle-star" style="top:35%;left:80%;animation-delay:1s"></div>
