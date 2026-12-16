@@ -552,6 +552,33 @@ button:active {
     left: 150%;
   }
 }
+/* MESSAGE REVEAL AREA */
+
+#message {
+  width: 100%;
+  max-width: 520px;
+  min-height: 52px;
+  margin: 22px auto 0;
+  padding: 10px 12px;
+  box-sizing: border-box;
+
+  color: #f8d9f4;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+
+  overflow-wrap: break-word;
+  transition: opacity 0.3s ease;
+}
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+  #message {
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
   </style>
 </head>
 
