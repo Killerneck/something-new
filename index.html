@@ -1048,6 +1048,39 @@ button:active {
   line-height: 2;
   color: #38283e;
 }
+/* ENVELOPE LAYER ORDER */
+.envelope {
+  position: relative;
+  isolation: isolate;
+}
+
+.letter-paper {
+  z-index: 1;
+}
+
+.envelope-flap {
+  z-index: 3;
+}
+
+.wax-seal {
+  z-index: 5;
+  pointer-events: auto;
+}
+
+/* AFTER OPENING */
+.envelope.opened .letter-paper {
+  z-index: 200;
+  pointer-events: auto;
+}
+
+.envelope.opened .wax-seal {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.envelope.opened .envelope-flap {
+  pointer-events: none;
+}
   </style>
 </head>
 
