@@ -341,11 +341,14 @@ body::after {
 }
 
 @keyframes nebulaFloat {
-  from {
-    transform: translate(0, 0) scale(1);
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  to {
-    transform: translate(100px, 60px) scale(1.3);
+  50% {
+    transform: translate3d(45px, -25px, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-20px, 35px, 0) scale(1.05);
   }
 }
 /* MOBILE SCREEN FIX */
