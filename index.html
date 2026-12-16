@@ -263,23 +263,70 @@ body::after {
   position: relative;
   z-index: 2;
 }
-..shooting-star {
-  animation: shooting 7s ease-in-out infinite;
+
+/* FIVE CINEMATIC SHOOTING STARS */
+.shooting-star {
+  position: fixed;
+  left: 110vw;
+  width: 120px;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #fff,
+    #e8b5ff
+  );
+  box-shadow: 0 0 14px #e8b5ff;
+  pointer-events: none;
+  z-index: 5;
+  animation: shooting 9s linear infinite;
+}
+
+.star-one {
+  --start-y: 8vh;
+  animation-delay: 0s;
+}
+
+.star-two {
+  --start-y: 22vh;
+  animation-delay: 1.8s;
+}
+
+.star-three {
+  --start-y: 38vh;
+  animation-delay: 3.6s;
+}
+
+.star-four {
+  --start-y: 52vh;
+  animation-delay: 5.4s;
+}
+
+.star-five {
+  --start-y: 68vh;
+  animation-delay: 7.2s;
 }
 
 @keyframes shooting {
-  0%, 65% {
-    transform: translate3d(0, 0, 0) rotate(-35deg);
+  0%, 5% {
+    left: 110vw;
+    top: var(--start-y);
     opacity: 0;
   }
-  68% {
+
+  10% {
     opacity: 1;
   }
-  82% {
-    transform: translate3d(-65vw, 55vh, 0) rotate(-35deg);
+
+  40% {
+    left: -30vw;
+    top: calc(var(--start-y) + 45vh);
     opacity: 0;
   }
+
   100% {
+    left: -30vw;
     opacity: 0;
   }
 }
