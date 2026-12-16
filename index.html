@@ -606,11 +606,39 @@ button:active {
     left: 150%;
   }
 }
+/* FOREGROUND FLOATING STARS */
+
+.float-star {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px 3px #dcaaff;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatStar 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatStar {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: .35;
+  }
+  to {
+    transform: translate3d(35px, -45px, 0);
+    opacity: 1;
+  }
+}
   </style>
 </head>
 
 <body>
 
+<div class="float-star" style="top:25%;left:12%"></div>
+<div class="float-star" style="top:65%;left:88%;animation-delay:2s"></div>
+<div class="float-star" style="top:80%;left:20%;animation-delay:4s"></div>
+<div class="float-star" style="top:18%;left:75%;animation-delay:6s"></div>
 <div class="nebula one"></div>
 <div class="nebula two"></div>
 
