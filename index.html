@@ -1231,6 +1231,20 @@ body.letter-open .letter-content p {
     clip-path: inset(0 0 0 0);
   }
 }
+/* SMOOTH LETTER EMERGENCE */
+.envelope.opened .letter-paper {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: 10px !important;
+  left: 7% !important;
+  width: 86% !important;
+  max-width: 86% !important;
+  height: 150px !important;
+  transform: translateY(-170px) !important;
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1) !important;
+  border-radius: 5px !important;
+}
   </style>
 </head>
 
