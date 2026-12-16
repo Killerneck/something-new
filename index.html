@@ -1153,6 +1153,83 @@ body.letter-open #letterPaper .letter-content {
   box-sizing: border-box;
   padding: 65px 28px;
   opacity: 1 !important;
+  animation: letterReveal 2.8s cubic-bezier(.16, 1, .3, 1) both;
+}
+/* ENVELOPE WAITING ANIMATION */
+@keyframes envelopeAnticipation {
+  0%, 85%, 100% {
+    transform: translateX(0) rotate(0);
+  }
+  88% {
+    transform: translateX(-3px) rotate(-1deg);
+  }
+  91% {
+    transform: translateX(3px) rotate(1deg);
+  }
+  94% {
+    transform: translateX(-2px) rotate(-.5deg);
+  }
+  97% {
+    transform: translateX(2px) rotate(.5deg);
+  }
+}
+
+.envelope:not(.opened) {
+  animation:
+    envelopeDrop 1.2s cubic-bezier(.2,.8,.3,1) both,
+    envelopeAnticipation 4s ease-in-out 1.2s infinite;
+}
+
+.envelope:not(.opened) .wax-seal {
+  animation: sealPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(40,10,70,.4);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(226,190,255,.8),
+      0 4px 18px rgba(40,10,70,.4);
+  }
+}
+
+.envelope.opened {
+  animation: none !important;
+}
+/* SOFT ANTI-FLASHBANG PARCHMENT */
+body.letter-open #letterPaper {
+  background: linear-gradient(
+    145deg,
+    #bda49f,
+    #b39a9b 55%,
+    #aa9298
+  ) !important;
+
+  box-shadow: inset 0 0 80px rgba(65, 35, 65, .12);
+}
+
+body.letter-open .letter-content {
+  color: #302039;
+}
+
+body.letter-open .letter-content h2 {
+  color: #493052;
+}
+
+body.letter-open .letter-content p {
+  color: #382941;
+}
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(45% 35% 45% 35%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
 }
   </style>
 </head>
@@ -1333,10 +1410,11 @@ function openEnvelope() {
 
   const paper = document.getElementById("letterPaper");
 
-  document.body.appendChild(paper);
-
-  document.body.classList.add("letter-open");
-} 
+  setTimeout(() => {
+    document.body.appendChild(paper);
+    document.body.classList.add("letter-open");
+  }, 1300);
+}
   </script>
 
 </body>
