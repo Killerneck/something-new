@@ -880,6 +880,28 @@ button:active {
     transform: translateY(0) scale(1);
   }
 }
+/* ENVELOPE OPENING ANIMATION */
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 1s ease;
+  z-index: 1;
+}
+
+.wax-seal {
+  transition:
+    transform .5s ease,
+    opacity .5s ease;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.opened .wax-seal {
+  transform: translate(-50%, -50%) scale(1.5);
+  opacity: 0;
+  pointer-events: none;
+}
   </style>
 </head>
 
@@ -1037,6 +1059,20 @@ message.classList.add("reveal");
         document.getElementById("inside").style.display = "block";
       }
     }
+function showLetterPage() {
+  document.getElementById("inside").style.display = "none";
+
+  const page = document.getElementById("letterPage");
+  page.style.display = "flex";
+}
+
+function openEnvelope() {
+  const envelope = document.getElementById("envelope");
+
+  if (envelope.classList.contains("opened")) return;
+
+  envelope.classList.add("opened");
+}
   </script>
 
 </body>
