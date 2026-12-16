@@ -532,7 +532,9 @@ outline-offset: 12px;
     let taps = 0;
     const requiredTaps = 17;
 
-    const messageParts = [
+   let lastTapTime = 0;
+    
+  const messageParts = [
   "There's",
   "something special",
   "about the way",
@@ -576,7 +578,11 @@ outline-offset: 12px;
 
     function unlock() {
       if (taps >= requiredTaps) return;
-
+      
+      const now = Date.now();
+      if (now - lastTapTime < 900) return;
+      lastTapTime = now;
+      
       taps++;
       createBubbles();
 
