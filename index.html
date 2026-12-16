@@ -767,6 +767,30 @@ button:active {
     filter: brightness(1.2);
   }
 }
+/* BIRTHDAY MESSAGE POLISH */
+#inside p {
+  color: #eadcf7;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  text-shadow: 0 0 14px rgba(220, 170, 255, 0.2);
+  animation: birthdayTextIn 1s ease both;
+}
+
+#inside p:nth-of-type(2) {
+  animation-delay: 0.3s;
+}
+
+@keyframes birthdayTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
   </style>
 </head>
 
