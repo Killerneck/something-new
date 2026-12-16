@@ -794,6 +794,92 @@ button:active {
     transform: translateY(0);
   }
 }
+/* ROYAL LAVENDER ENVELOPE */
+#letterPage {
+  min-height: 100vh;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 50% 40%,
+      #eee0ff,
+      #c9a9e8 65%,
+      #a98bcf);
+  color: #352044;
+  text-align: center;
+  font-family: 'Lora', serif;
+}
+
+#letterPage h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: #56356f;
+  margin-bottom: 12px;
+}
+
+.envelope {
+  position: relative;
+  width: min(310px, 85vw);
+  height: 190px;
+  margin: 45px auto 20px;
+  background: linear-gradient(145deg, #9b70c5, #68418f);
+  border-radius: 8px;
+  box-shadow:
+    0 22px 45px rgba(55, 25, 80, .3),
+    inset 0 2px 5px rgba(255,255,255,.25);
+  animation: envelopeDrop 1.2s cubic-bezier(.2,.8,.3,1) both;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #b18bd5;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  filter: drop-shadow(0 3px 3px rgba(40,20,60,.2));
+}
+
+.wax-seal {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d8b0ff, #713e9c 75%);
+  border: 2px solid rgba(255,255,255,.4);
+  box-shadow: 0 4px 15px rgba(40,10,70,.4);
+  color: #fff0d6;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.envelope-hint {
+  font-family: 'Lora', serif;
+  color: #56356f;
+  font-size: 14px;
+}
+
+@keyframes envelopeDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px) scale(.9);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(10px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
   </style>
 </head>
 
