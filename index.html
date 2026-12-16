@@ -844,10 +844,33 @@ button:active {
       <h1>Happy 17th Birthday!</h1>
       <p>Your little birthday adventure starts here.</p>
       <p>There's more waiting for you... ✨</p>
+     <button onclick="showLetterPage()">
+      Continue to your letter →
+     </button>
     </section>
 
   </main>
 
+<!-- PAGE 2: THE LETTER -->
+<section id="letterPage" style="display: none;">
+
+  <h1>A Letter for You</h1>
+
+  <p>Something written just for this occasion.</p>
+
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap"></div>
+    <div class="wax-seal"
+         onclick="openEnvelope()">
+      ✦
+    </div>
+  </div>
+
+  <p class="envelope-hint">
+    Tap the seal to open your letter
+  </p>
+
+</section>
   <script>
     let taps = 0;
     const requiredTaps = 17;
