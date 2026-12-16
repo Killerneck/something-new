@@ -704,7 +704,7 @@ button:active {
       if (taps >= requiredTaps) return;
       
       const now = Date.now();
-      if (now - lastTapTime < 700) return;
+      if (now - lastTapTime < 500) return;
       lastTapTime = now;
       
       taps++;
