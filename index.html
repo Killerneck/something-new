@@ -1533,11 +1533,18 @@ message.classList.add("reveal");
         document.getElementById("inside").style.display = "block";
       }
     }
-function showLetterPage() {
-  document.getElementById("inside").style.display = "none";
+function showStoryPage() {
+    document.getElementById("inside").style.display = "none";
 
-  const page = document.getElementById("letterPage");
-  page.style.display = "flex";
+    const story = document.getElementById("our-story");
+    story.style.display = "block";
+}
+
+function showLetterPage() {
+    document.getElementById("our-story").style.display = "none";
+
+    const page = document.getElementById("letterPage");
+    page.style.display = "flex";
 }
 
 function openEnvelope() {
