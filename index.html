@@ -1370,6 +1370,31 @@ body.letter-open .letter-content p {
   color: #f0e5f7;
   font-size: 16px;
 }
+
+/* Story scroll reveal */
+.story-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    text-shadow 0.8s ease;
+}
+
+.story-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  text-shadow: 0 0 12px rgba(217, 184, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
  </style>
 </head>
 
