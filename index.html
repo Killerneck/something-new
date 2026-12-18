@@ -1559,10 +1559,47 @@ message.classList.add("reveal");
       }
     }
 function showStoryPage() {
-    document.getElementById("inside").style.display = "none";
+
+let storyRevealStarted = false;
+
+function prepareStoryReveal() {
+  if (storyRevealStarted) return;
+  storyRevealStarted = true;
+
+  const story = document.getElementById("our-story");
+  const elements = story.querySelectorAll(
+    ".story-title, .story-text, .story-date, .story-chapter h2"
+  );
+
+  if (
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  elements.forEach((element) => {
+    element.classList.add("story-reveal");
+    observer.observe(element);
+  });
+}
+
+  document.getElementById("inside").style.display = "none";
 
     const story = document.getElementById("our-story");
     story.style.display = "block";
+    prepareStoryReveal();
 }
 
 function showLetterPage() {
