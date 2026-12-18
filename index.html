@@ -1373,15 +1373,16 @@ body.letter-open .letter-content p {
 
 /* Story scroll reveal */
 
+
 .story-reveal {
   opacity: 0;
-  transform: translateY(22px);
-  filter: blur(3px);
+  transform: translateY(18px);
+  filter: blur(2px);
   transition:
-    opacity 0.55s ease-out,
-    transform 0.55s ease-out,
-    filter 0.55s ease-out,
-    text-shadow 0.55s ease-out;
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out,
+    filter 0.3s ease-out,
+    text-shadow 0.3s ease-out;
 }
 
 .story-reveal.is-visible {
@@ -1390,6 +1391,7 @@ body.letter-open .letter-content p {
   filter: blur(0);
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
 }
+
 
 
 @media (prefers-reduced-motion: reduce) {
