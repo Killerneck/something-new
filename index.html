@@ -1372,20 +1372,25 @@ body.letter-open .letter-content p {
 }
 
 /* Story scroll reveal */
+
 .story-reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(22px);
+  filter: blur(3px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s ease,
-    text-shadow 0.8s ease;
+    opacity 0.55s ease-out,
+    transform 0.55s ease-out,
+    filter 0.55s ease-out,
+    text-shadow 0.55s ease-out;
 }
 
 .story-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
-  text-shadow: 0 0 12px rgba(217, 184, 255, 0.25);
+  filter: blur(0);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .story-reveal {
