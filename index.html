@@ -1307,8 +1307,26 @@ body.letter-open .letter-content p {
   text-align: center;
   font-size: clamp(32px, 6vw, 48px);
   margin-bottom: 55px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #E8EDF7;
+  text-shadow: 0 0 18px rgba(185, 201, 232, 0.35);
+  position: relative;
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 16px;
 }
-
+#our-story > .story-container > h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, #B9C9E8, transparent);
+}
+    
 .story-chapter {
   margin-bottom: 55px;
   padding: 25px;
@@ -1320,17 +1338,28 @@ body.letter-open .letter-content p {
 .story-chapter h2 {
   font-size: clamp(23px, 4vw, 30px);
   color: #f5d5ff;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
 }
 
 .story-date {
   color: #d9b8ff;
   font-size: 12px;
   text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.9;
 }
 
 .story-text {
   color: #f0e5f7;
   font-size: 16px;
+  margin-top: 14px;
+  letter-spacing: 0.2px;
+  text-align: left;
 }
 /* OUR STORY PAGE LAYOUT */
 
@@ -1381,17 +1410,28 @@ background-repeat: no-repeat;
 .story-chapter h2 {
   font-size: clamp(23px, 4vw, 30px);
   color: #FFFFFF;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
 }
 
 .story-date {
   color: #B9C9E8;
   font-size: 12px;
   text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.9;
 }
 
 .story-text {
   color: #E8EDF7;
   font-size: 16px;
+  margin-top: 14px;
+  letter-spacing: 0.2px;
+  text-align: left;
 }
 
 /* Story scroll reveal */
