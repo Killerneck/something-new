@@ -840,11 +840,17 @@ button:active {
   width: min(310px, 85vw);
   height: 190px;
   margin: 45px auto 20px;
-  background: linear-gradient(145deg, #9b70c5, #68418f);
+  background: linear-gradient(
+  145deg,
+  #7954A5 0%,
+  #50316F 48%,
+  #302044 100%
+);
+box-shadow:
+  0 25px 55px rgba(0, 0, 0, 0.45),
+  inset 0 2px 8px rgba(255, 255, 255, 0.18),
+  inset 0 -5px 12px rgba(15, 5, 30, 0.25);
   border-radius: 8px;
-  box-shadow:
-    0 22px 45px rgba(55, 25, 80, .3),
-    inset 0 2px 5px rgba(255,255,255,.25);
   animation: envelopeDrop 1.2s cubic-bezier(.2,.8,.3,1) both;
 }
 
