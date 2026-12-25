@@ -1120,6 +1120,21 @@ box-shadow:
   min-height: 190px;
   box-shadow: 0 0 35px rgba(190, 145, 255, 0.4);
 }
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    #A987D0,
+    #68458F 55%,
+    #49315F
+  );
+  border: 1px solid rgba(255, 225, 180, 0.65);
+  box-sizing: border-box;
+  z-index: 0;
+}
 .letter-paper {
   z-index: 1;
 }
